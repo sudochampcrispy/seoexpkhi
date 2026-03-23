@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 98%;
+    --foreground: 220 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 12%;
+    --primary: 168 55% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 15% 94%;
+    --secondary-foreground: 220 20% 12%;
+    --muted: 40 10% 93%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 168 55% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 168 55% 38%;
+    --radius: 0.625rem;
+    --surface-raised: 0 0% 100%;
+    --surface-sunken: 40 15% 96%;
+    --text-heading: 220 25% 10%;
+    --text-body: 220 15% 28%;
+    --text-muted: 220 10% 50%;
+    --accent-warm: 36 90% 55%;
+    --accent-warm-foreground: 220 25% 10%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 40 15% 92%;
+    --card: 220 18% 12%;
+    --card-foreground: 40 15% 92%;
+    --popover: 220 18% 12%;
+    --popover-foreground: 40 15% 92%;
+    --primary: 168 55% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 40 15% 92%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+    --accent: 168 55% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 168 55% 45%;
+    --surface-raised: 220 18% 14%;
+    --surface-sunken: 220 20% 6%;
+    --text-heading: 40 15% 95%;
+    --text-body: 40 10% 78%;
+    --text-muted: 220 10% 55%;
+    --accent-warm: 36 90% 55%;
+    --accent-warm-foreground: 220 25% 10%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02","cv03","cv04","cv11";
+    /* font-display: swap equivalent for system fonts */
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: hsl(var(--text-heading));
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  p, li { color: hsl(var(--text-body)); line-height: 1.7; }
+
+  /* Prevent CLS from images without explicit dimensions */
+  img { width: auto; height: auto; }
+}
+
+@layer components {
+  .section-container { @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section-padding { @apply py-16 sm:py-20 lg:py-24; }
+  .section-padding-sm { @apply py-10 sm:py-14; }
+
+  .surface-raised { background-color: hsl(var(--surface-raised)); }
+  .surface-sunken { background-color: hsl(var(--surface-sunken)); }
+
+  .text-heading { color: hsl(var(--text-heading)); }
+  .text-body { color: hsl(var(--text-body)); }
+  .text-subtle { color: hsl(var(--text-muted)); }
+
+  /* Redesigned stat number — larger, bolder treatment */
+  .stat-number {
+    @apply text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight;
+    color: hsl(var(--primary));
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Base card — cleaner, with subtle left-accent on hover */
+  .metric-card {
+    @apply rounded-xl border bg-card p-6 transition-all duration-200;
+    border-color: hsl(var(--border));
+  }
+  .metric-card:hover {
+    border-color: hsl(var(--primary) / 0.35);
+    box-shadow: 0 4px 24px -6px hsl(var(--primary) / 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* Highlighted card variant — primary accent left border */
+  .metric-card-accent {
+    @apply rounded-xl border-l-4 bg-card p-6 transition-all duration-200;
+    border-color: hsl(var(--border));
+    border-left-color: hsl(var(--primary));
+    border-left-width: 4px;
+  }
+  .metric-card-accent:hover {
+    box-shadow: 0 4px 24px -6px hsl(var(--primary) / 0.15);
+  }
+
+  /* Gradient hero background */
+  .hero-surface {
+    background: linear-gradient(
+      135deg,
+      hsl(168 55% 97%) 0%,
+      hsl(40 20% 98%) 50%,
+      hsl(168 30% 95%) 100%
+    );
+  }
+  .dark .hero-surface {
+    background: linear-gradient(
+      135deg,
+      hsl(168 30% 11%) 0%,
+      hsl(220 20% 8%) 50%,
+      hsl(168 20% 9%) 100%
+    );
+  }
+
+  /* Stats band — rich dark background */
+  .stats-band {
+    background: linear-gradient(135deg, hsl(220 25% 12%) 0%, hsl(168 40% 18%) 100%);
+  }
+  .dark .stats-band {
+    background: linear-gradient(135deg, hsl(220 25% 6%) 0%, hsl(168 35% 10%) 100%);
+  }
+
+  /* Pill badge */
+  .pill {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+  }
+
+  /* Credential badge */
+  .cred-badge {
+    @apply flex items-center gap-3 rounded-xl border bg-card p-4 transition-all duration-150;
+  }
+  .cred-badge:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    background: hsl(var(--primary) / 0.04);
+  }
+
+  /* Comparison table row */
+  .cmp-row-even { background: hsl(var(--surface-sunken)); }
+
+  /* Section divider dot */
+  .section-eyebrow {
+    @apply text-xs font-bold uppercase tracking-widest;
+    color: hsl(var(--primary));
+  }
+
+  /* Accent underline for headings */
+  .heading-underline {
+    @apply relative inline-block pb-3;
+  }
+  .heading-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-1 rounded-full;
+    width: 3rem;
+    background: hsl(var(--accent-warm));
+  }
+
+  /* Tool chip */
+  .tool-chip {
+    @apply inline-flex items-center gap-2 rounded-lg border bg-card px-4 py-2.5 text-sm font-medium transition-colors;
+    color: hsl(var(--text-heading));
+  }
+  .tool-chip:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    color: hsl(var(--primary));
+  }
+
+  /* Area pill */
+  .area-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border bg-card px-4 py-2 text-sm font-medium transition-all duration-150;
+  }
+  .area-pill:hover {
+    border-color: hsl(var(--primary) / 0.5);
+    background: hsl(var(--primary) / 0.06);
+    color: hsl(var(--primary));
+  }
+
+  /* FAQ details */
+  .faq-item {
+    @apply rounded-xl border bg-card overflow-hidden transition-all duration-200;
+  }
+  .faq-item[open] {
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: 0 2px 12px -4px hsl(var(--primary) / 0.1);
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all duration-150;
+  }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); box-shadow: 0 4px 16px -4px hsl(var(--primary) / 0.4); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-6 py-3 text-sm font-semibold text-foreground transition-all duration-150;
+  }
+  .btn-ghost:hover { border-color: hsl(var(--primary) / 0.4); color: hsl(var(--primary)); background: hsl(var(--primary) / 0.04); }
+}
